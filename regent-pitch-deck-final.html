@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regent Protocol - Pitch Deck</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0A1F3D;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #FFFFFF;
+}
+.slide {
+  width: 1440px;
+  height: 810px;
+  margin: 0 auto 20px;
+  background: #0A1F3D;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 60px 80px;
+  page-break-after: always;
+}
+.slide::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: #00C9B7;
+}
+.logo {
+  position: absolute;
+  top: 24px; left: 80px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.05em;
+}
+.logo-icon {
+  width: 28px; height: 28px;
+  background: #00C9B7;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-icon svg { width: 16px; height: 16px; }
+.slide-num {
+  position: absolute;
+  top: 24px; right: 80px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  font-weight: 500;
+}
+.teal { color: #00C9B7; }
+.label {
+  display: inline-block;
+  padding: 6px 14px;
+  background: rgba(0,201,183,0.12);
+  border: 1px solid rgba(0,201,183,0.3);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
+}
+h1 {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+p, .body {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #9CA3AF;
+  max-width: 700px;
+}
+.small { font-size: 14px; color: #6B7280; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  flex: 1;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  flex: 1;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  flex: 1;
+}
+.card {
+  background: rgba(16,42,82,0.6);
+  border: 1px solid rgba(0,201,183,0.15);
+  border-radius: 16px;
+  padding: 28px;
+}
+.card-hover:hover {
+  border-color: rgba(0,201,183,0.4);
+  transform: translateY(-2px);
+  transition: all 0.3s;
+}
+.icon-box {
+  width: 44px; height: 44px;
+  background: rgba(0,201,183,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.icon-box svg { width: 22px; height: 22px; color: #00C9B7; }
+.stat {
+  font-size: 36px;
+  font-weight: 800;
+  color: #00C9B7;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 13px;
+  color: #6B7280;
+}
+.divider {
+  height: 1px;
+  background: rgba(0,201,183,0.15);
+  margin: 24px 0;
+}
+.footer-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 80px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 30px;
+}
+.team-card {
+  text-align: center;
+  padding: 24px;
+}
+.avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(0,201,183,0.15);
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #00C9B7;
+}
+.progress-steps {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.step-circle {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(0,201,183,0.15);
+  border: 2px solid #00C9B7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #00C9B7;
+}
+.step-label {
+  font-size: 12px;
+  color: #6B7280;
+}
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(0,201,183,0.2);
+}
+.competitor-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 0;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0,201,183,0.1);
+}
+.competitor-row.header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.check { color: #00C9B7; font-size: 18px; }
+.x { color: #ef4444; font-size: 18px; }
+.glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,201,183,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-box {
+  background: rgba(0,201,183,0.08);
+  border: 1px solid rgba(0,201,183,0.3);
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide" id="slide-1">
+  <div class="glow" style="top:-100px;right:-100px;"></div>
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">01 / 10</div>
+  
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+    <div class="label">Solana Summit Kazakhstan — Startup Battle</div>
+    <h1>Identity & Trust<br>for <span class="teal">Autonomous AI Agents</span></h1>
+    <p style="font-size:22px;max-width:600px;margin-bottom:40px;">Every AI agent needs a verified identity. We issue on-chain DIDs, enforce spending mandates, and audit every action — all on Solana.</p>
+    <div style="display:flex;gap:16px;align-items:center;">
+      <div style="background:#00C9B7;color:#0A1F3D;padding:10px 20px;border-radius:8px;font-weight:700;font-size:14px;">$500K–$1.5M Bridge Round</div>
+      <div class="small">Sayat Kakzhanov, Founder & CEO · May 2026</div>
+    </div>
+  </div>
+  <div class="footer-bar">regentprotocol.org · Pitch Deck v1.0</div>
+</div>
+
+<!-- SLIDE 2: Problem -->
+<div class="slide" id="slide-2">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">02 / 10</div>
+  
+  <div class="label">The Problem</div>
+  <h2>AI Agents Can't Be Trusted<br>Without <span class="teal">Identity</span></h2>
+  <p style="margin-bottom:30px;">Billions in crypto are managed by AI agents with no verified identity, no audit trail, and no enforcement of spending limits.</p>
+  
+  <div class="grid-3">
+    <div class="card">
+      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <h3>No Verifiable Identity</h3>
+      <div class="small">Agents operate anonymously. Regulators and counterparties can't verify who (or what) they're dealing with.</div>
+      <div class="stat" style="font-size:24px;margin-top:12px;">$2.8B</div>
+      <div class="stat-label">lost to DeFi hacks in 2024</div>
+    </div>
+    <div class="card">
+      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+      <h3>Zero Audit Trail</h3>
+      <div class="small">Agent decisions are invisible. When something goes wrong, there's no way to reconstruct what happened.</div>
+      <div class="stat" style="font-size:24px;margin-top:12px;">83%</div>
+      <div class="stat-label">of agent actions go unaudited</div>
+    </div>
+    <div class="card">
+      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <h3>No Policy Enforcement</h3>
+      <div class="small">Organizations can't set spending limits, transaction rules, or auto-stop conditions for AI agents.</div>
+      <div class="stat" style="font-size:24px;margin-top:12px;">0</div>
+      <div class="stat-label">on-chain mandate standards exist</div>
+    </div>
+  </div>
+  <div class="footer-bar">regentprotocol.org · Confidential</div>
+</div>
+
+<!-- SLIDE 3: Solution -->
+<div class="slide" id="slide-3">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">03 / 10</div>
+  
+  <div class="label">Our Solution</div>
+  <h2>Three Pillars of<br><span class="teal">Agent Trust</span></h2>
+  <p style="margin-bottom:30px;">Built natively on Solana. Every agent gets an identity, every action is audited, every risk is monitored in real time.</p>
+  
+  <div class="grid-3">
+    <div class="card" style="border-color:rgba(0,201,183,0.3);">
+      <div style="font-size:48px;font-weight:800;color:rgba(0,201,183,0.15);margin-bottom:8px;">01</div>
+      <h3>On-Chain Identity</h3>
+      <div class="small">W3C-standard DID anchored on Solana. Verifiable, permanent, and cryptographically bound to the agent.</div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(0,201,183,0.1);">
+        <span class="stat" style="font-size:28px;">&lt; 400ms</span>
+        <div class="stat-label">Registration time</div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(0,201,183,0.3);">
+      <div style="font-size:48px;font-weight:800;color:rgba(0,201,183,0.15);margin-bottom:8px;">02</div>
+      <h3>Immutable Audit</h3>
+      <div class="small">Every action hashed, batched into Merkle trees, and anchored on-chain. Prove compliance with a single proof.</div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(0,201,183,0.1);">
+        <span class="stat" style="font-size:28px;">$0.00025</span>
+        <div class="stat-label">Per audit transaction</div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(0,201,183,0.3);">
+      <div style="font-size:48px;font-weight:800;color:rgba(0,201,183,0.15);margin-bottom:8px;">03</div>
+      <h3>Guardian AI</h3>
+      <div class="small">Real-time risk monitoring detects anomalies, unauthorized access, and policy violations before damage occurs.</div>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(0,201,183,0.1);">
+        <span class="stat" style="font-size:28px;">24/7</span>
+        <div class="stat-label">Active monitoring</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">regentprotocol.org · Confidential</div>
+</div>
+
+<!-- SLIDE 4: Product / MVP -->
+<div class="slide" id="slide-4">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">04 / 10</div>
+  
+  <div class="label">Product — Live MVP</div>
+  <h2>Platform Is <span class="teal">Production-Ready</span></h2>
+  <p style="margin-bottom:24px;">Dashboard, KYC verification, agent registration, audit logging, and risk scoring — all live on Solana devnet since April 2026.</p>
+  
+  <div class="grid-2" style="gap:24px;">
+    <div>
+      <div class="progress-steps">
+        <div class="step"><div class="step-circle">1</div><div class="step-label">Verify</div></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-circle">2</div><div class="step-label">Register</div></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-circle">3</div><div class="step-label">Deploy</div></div>
+        <div class="step-line"></div>
+        <div class="step"><div class="step-circle">4</div><div class="step-label">Audit</div></div>
+      </div>
+      <div style="margin-top:24px;space-y:12px;">
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,201,183,0.1);">
+          <div style="width:24px;height:24px;border-radius:50%;background:rgba(0,201,183,0.15);display:flex;align-items:center;justify-content:center;color:#00C9B7;font-size:12px;font-weight:700;">✓</div>
+          <div><div style="font-size:14px;font-weight:600;">KYC + Identity Verification</div><div class="small">Email, document upload, selfie, DID creation</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,201,183,0.1);">
+          <div style="width:24px;height:24px;border-radius:50%;background:rgba(0,201,183,0.15);display:flex;align-items:center;justify-content:center;color:#00C9B7;font-size:12px;font-weight:700;">✓</div>
+          <div><div style="font-size:14px;font-weight:600;">Agent Registration with Risk Scoring</div><div class="small">Solana AgentID, risk assessment, mandate assignment</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,201,183,0.1);">
+          <div style="width:24px;height:24px;border-radius:50%;background:rgba(0,201,183,0.15);display:flex;align-items:center;justify-content:center;color:#00C9B7;font-size:12px;font-weight:700;">✓</div>
+          <div><div style="font-size:14px;font-weight:600;">Merkle Proof Verification</div><div class="small">Generate and verify audit proofs on-chain</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
+          <div style="width:24px;height:24px;border-radius:50%;background:rgba(0,201,183,0.15);display:flex;align-items:center;justify-content:center;color:#00C9B7;font-size:12px;font-weight:700;">✓</div>
+          <div><div style="font-size:14px;font-weight:600;">Guardian Risk Monitoring</div><div class="small">Real-time anomaly detection and alerting</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card" style="text-align:center;padding:24px;">
+        <div class="stat">2</div>
+        <div class="stat-label">Active AI Agents</div>
+        <div class="small" style="margin-top:4px;">Live on Solana devnet</div>
+      </div>
+      <div class="card" style="text-align:center;padding:24px;">
+        <div class="stat">1</div>
+        <div class="stat-label">Verified Organization</div>
+        <div class="small" style="margin-top:4px;">KYC completed via dashboard</div>
+      </div>
+      <div class="card" style="text-align:center;padding:24px;">
+        <div class="stat">127+</div>
+        <div class="stat-label">Audit Events Logged</div>
+        <div class="small" style="margin-top:4px;">Merkle-tree batched</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">regentprotocol.org · Live MVP: web.regentprotocol.org</div>
+</div>
+
+<!-- SLIDE 5: Market -->
+<div class="slide" id="slide-5">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">05 / 10</div>
+  
+  <div class="label">Market Opportunity</div>
+  <h2>$47B by 2030</h2>
+  <p style="margin-bottom:30px;">AI agent infrastructure for finance, gaming, and DeFi. TAM expands as every agent needs a regulated identity layer.</p>
+  
+  <div class="grid-3">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:14px;font-weight:700;color:#6B7280;margin-bottom:8px;">TAM</div>
+      <div class="stat">$47B</div>
+      <div class="small">AI agent identity & audit infrastructure by 2030</div>
+      <div style="margin-top:12px;font-size:12px;color:#00C9B7;">25% CAGR (Gartner)</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:14px;font-weight:700;color:#6B7280;margin-bottom:8px;">SAM</div>
+      <div class="stat">$4.2B</div>
+      <div class="small">Crypto/DeFi agent compliance and audit segment</div>
+      <div style="margin-top:12px;font-size:12px;color:#00C9B7;">Regulatory tailwinds</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:14px;font-weight:700;color:#6B7280;margin-bottom:8px;">SOM (Year 3)</div>
+      <div class="stat">$42M</div>
+      <div class="small">1% SAM capture with 200 enterprise clients</div>
+      <div style="margin-top:12px;font-size:12px;color:#00C9B7;">Conservative estimate</div>
+    </div>
+  </div>
+  
+  <div class="divider"></div>
+  
+  <h3 style="margin-bottom:12px;">Primary Segments</h3>
+  <div class="grid-4">
+    <div style="text-align:center;padding:16px;">
+      <div style="font-size:28px;margin-bottom:8px;">🏦</div>
+      <div style="font-size:14px;font-weight:600;">DeFi Protocols</div>
+      <div class="small">Audit agent transactions</div>
+    </div>
+    <div style="text-align:center;padding:16px;">
+      <div style="font-size:28px;margin-bottom:8px;">🎮</div>
+      <div style="font-size:14px;font-weight:600;">GameFi / AI NPCs</div>
+      <div class="small">Identity for in-game agents</div>
+    </div>
+    <div style="text-align:center;padding:16px;">
+      <div style="font-size:28px;margin-bottom:8px;">🏛️</div>
+      <div style="font-size:14px;font-weight:600;">RWA / Compliance</div>
+      <div class="small">Regulated asset tokenization</div>
+    </div>
+    <div style="text-align:center;padding:16px;">
+      <div style="font-size:28px;margin-bottom:8px;">🤖</div>
+      <div style="font-size:14px;font-weight:600;">AI Agent Platforms</div>
+      <div class="small">Autonomous trading bots</div>
+    </div>
+  </div>
+  <div class="footer-bar">regentprotocol.org · Market Analysis 2026</div>
+</div>
+
+<!-- SLIDE 6: Traction -->
+<div class="slide" id="slide-6">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">06 / 10</div>
+  
+  <div class="label">Traction</div>
+  <h2>Built in 3 Months.<br>Already <span class="teal">Live</span>.</h2>
+  <p style="margin-bottom:24px;">MVP deployed April 2026. Two production agents registered. Real audit logs. Real KYC. Real Solana transactions.</p>
+  
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="card" style="text-align:center;">
+      <div class="stat">2</div>
+      <div class="stat-label">AI Agents</div>
+      <div class="small" style="margin-top:4px;">On Solana devnet</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="stat">1</div>
+      <div class="stat-label">KYC-Verified Org</div>
+      <div class="small" style="margin-top:4px;">Full identity pipeline</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="stat">127</div>
+      <div class="stat-label">Audit Events</div>
+      <div class="small" style="margin-top:4px;">Merkle-anchored</div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div class="stat">3</div>
+      <div class="stat-label">API Keys</div>
+      <div class="small" style="margin-top:4px;">Developer integration</div>
+    </div>
+  </div>
+  
+  <div class="cta-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:4px;">Solana Summit Kazakhstan — Frontier Hackathon</div>
+        <div class="small">Competing in AI x DeFi track · Pitch: May 22, 2026 · Deadline: May 11, 2026</div>
+      </div>
+      <div style="background:#00C9B7;color:#0A1F3D;padding:8px 16px;border-radius:6px;font-weight:700;font-size:13px;">
+        ACTIVE
+      </div>
+    </div>
+  </div>
+  
+  <div style="margin-top:16px;font-size:13px;color:#6B7280;">
+    <strong>Next milestones:</strong> Solana mainnet migration (Q3 2026) · 50 enterprise pilots (Q4 2026) · Series A (Q1 2027)
+  </div>
+  <div class="footer-bar">regentprotocol.org · Data as of May 7, 2026</div>
+</div>
+
+<!-- SLIDE 7: Team -->
+<div class="slide" id="slide-7">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">07 / 10</div>
+  
+  <div class="label">Team</div>
+  <h2>Builders with <span class="teal">Proven Track Records</span></h2>
+  <p style="margin-bottom:24px;">Technical depth + regulatory expertise. We understand both zero-knowledge proofs and AML compliance.</p>
+  
+  <div class="team-grid">
+    <div class="card team-card" style="border-color:rgba(0,201,183,0.3);">
+      <div class="avatar">SK</div>
+      <h3 style="font-size:16px;">Sayat Kakzhanov</h3>
+      <div style="font-size:12px;color:#00C9B7;margin-bottom:8px;">Founder & CEO</div>
+      <div class="small">Blockchain architect, regulatory strategist. Former TradFi compliance lead. Built 3+ production dApps.</div>
+    </div>
+    <div class="card team-card">
+      <div class="avatar">??</div>
+      <h3 style="font-size:16px;">You?</h3>
+      <div style="font-size:12px;color:#6B7280;margin-bottom:8px;">CTO / Head of Engineering</div>
+      <div class="small">Hiring. Looking for Solana-native engineer with protocol design experience.</div>
+    </div>
+    <div class="card team-card">
+      <div class="avatar">??</div>
+      <h3 style="font-size:16px;">You?</h3>
+      <div style="font-size:12px;color:#6B7280;margin-bottom:8px;">Head of Growth</div>
+      <div class="small">Hiring. DeFi/GameFi BD experience. Network with protocols and AI agent platforms.</div>
+    </div>
+    <div class="card team-card">
+      <div class="avatar">AD</div>
+      <h3 style="font-size:16px;">Alay D.</h3>
+      <div style="font-size:12px;color:#6B7280;margin-bottom:8px;">Founding Developer</div>
+      <div class="small">Full-stack engineer. Built the entire MVP in 3 months. React, Solana Web3.js, Rust.</div>
+    </div>
+  </div>
+  
+  <div style="margin-top:20px;padding:16px;background:rgba(0,201,183,0.05);border-radius:12px;border:1px solid rgba(0,201,183,0.15);">
+    <div style="font-size:13px;color:#9CA3AF;">
+      <strong style="color:#FFFFFF;">Advisory:</strong> Seeking 2 advisors — one from Solana ecosystem (validator/deFi background), one from regulatory/compliance (MiCA/SEC experience). 
+      <span style="color:#00C9B7;">Interested? hello@regentprotocol.org</span>
+    </div>
+  </div>
+  <div class="footer-bar">regentprotocol.org · Team</div>
+</div>
+
+<!-- SLIDE 8: Tech / Solana -->
+<div class="slide" id="slide-8">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">08 / 10</div>
+  
+  <div class="label">Why Solana</div>
+  <h2>78% Cheaper Than<br>Multi-Chain <span class="teal">Alternative</span></h2>
+  <p style="margin-bottom:24px;">We migrated from Arbitrum Nova + Celestia DA + Ethereum fallback to pure Solana. Here's the math.</p>
+  
+  <div class="grid-2">
+    <div>
+      <h3 style="margin-bottom:12px;">Annual Operating Cost</h3>
+      <div style="background:rgba(0,0,0,0.2);border-radius:12px;padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+          <span style="color:#9CA3AF;">Current (Arbitrum+Celestia+ETH)</span>
+          <span style="font-weight:700;color:#ef4444;">$54,750/year</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+          <span style="color:#9CA3AF;">Proposed (Solana L1 only)</span>
+          <span style="font-weight:700;color:#00C9B7;">$11,938/year</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+          <span style="color:#FFFFFF;font-weight:700;">Savings</span>
+          <span style="font-weight:800;color:#00C9B7;font-size:20px;">$42,812 (78% ↓)</span>
+        </div>
+      </div>
+      <div style="margin-top:12px;font-size:12px;color:#6B7280;">
+        ROI: 145% in Year 1 · Break-even: 4.1 months · Annual recurring savings
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px;">Solana Features We Use</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(0,201,183,0.05);border-radius:8px;">
+          <span style="color:#00C9B7;font-weight:700;">01</span>
+          <span style="font-size:14px;"><strong>SPL Tokens</strong> — Agent registration fees</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(0,201,183,0.05);border-radius:8px;">
+          <span style="color:#00C9B7;font-weight:700;">02</span>
+          <span style="font-size:14px;"><strong>Solana Programs (BPF)</strong> — On-chain identity registry</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(0,201,183,0.05);border-radius:8px;">
+          <span style="color:#00C9B7;font-weight:700;">03</span>
+          <span style="font-size:14px;"><strong>Anchor Framework</strong> — Type-safe contract development</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(0,201,183,0.05);border-radius:8px;">
+          <span style="color:#00C9B7;font-weight:700;">04</span>
+          <span style="font-size:14px;"><strong>NFTs (Metaplex)</strong> — Agent credential tokens</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(0,201,183,0.05);border-radius:8px;">
+          <span style="color:#00C9B7;font-weight:700;">05</span>
+          <span style="font-size:14px;"><strong>Commitment Levels</strong> — Real-time audit confirmation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">regentprotocol.org · Tech Deep Dive Available</div>
+</div>
+
+<!-- SLIDE 9: Competitive Landscape -->
+<div class="slide" id="slide-9">
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">09 / 10</div>
+  
+  <div class="label">Competitive Landscape</div>
+  <h2>We're the Only <span class="teal">Complete Stack</span></h2>
+  <p style="margin-bottom:20px;">Identity + Audit + Risk — in one protocol. Others solve pieces. We solve the whole puzzle.</p>
+  
+  <div style="background:rgba(0,0,0,0.2);border-radius:12px;overflow:hidden;">
+    <div class="competitor-row header" style="padding:12px 16px;background:rgba(0,201,183,0.05);">
+      <div>Solution</div>
+      <div style="text-align:center;">Identity</div>
+      <div style="text-align:center;">Audit</div>
+      <div style="text-align:center;">Risk / Mandates</div>
+    </div>
+    <div class="competitor-row" style="padding:12px 16px;">
+      <div><strong style="color:#00C9B7;">Regent Protocol</strong></div>
+      <div style="text-align:center;" class="check">✓</div>
+      <div style="text-align:center;" class="check">✓</div>
+      <div style="text-align:center;" class="check">✓</div>
+    </div>
+    <div class="competitor-row" style="padding:12px 16px;">
+      <div>Worldcoin / ENS</div>
+      <div style="text-align:center;" class="check">✓</div>
+      <div style="text-align:center;" class="x">✗</div>
+      <div style="text-align:center;" class="x">✗</div>
+    </div>
+    <div class="competitor-row" style="padding:12px 16px;">
+      <div>Chainlink CCIP</div>
+      <div style="text-align:center;" class="x">✗</div>
+      <div style="text-align:center;" class="check">✓</div>
+      <div style="text-align:center;" class="x">✗</div>
+    </div>
+    <div class="competitor-row" style="padding:12px 16px;">
+      <div>Hypernative / Chaos Labs</div>
+      <div style="text-align:center;" class="x">✗</div>
+      <div style="text-align:center;" class="check">✓</div>
+      <div style="text-align:center;" class="check">✓</div>
+    </div>
+    <div class="competitor-row" style="padding:12px 16px;">
+      <div>Celestia / Avail (DA)</div>
+      <div style="text-align:center;" class="x">✗</div>
+      <div style="text-align:center;" class="check">✓</div>
+      <div style="text-align:center;" class="x">✗</div>
+    </div>
+  </div>
+  
+  <div style="margin-top:20px;" class="grid-2">
+    <div>
+      <h3 style="font-size:16px;margin-bottom:8px;">Moat: Why We're Hard to Copy</h3>
+      <div class="small">KYC-anchored DID creates regulatory compliance. Once enterprises integrate, switching costs are high.</div>
+    </div>
+    <div>
+      <h3 style="font-size:16px;margin-bottom:8px;">Network Effects</h3>
+      <div class="small">More agents = richer risk models. More audits = stronger Merkle proofs. Data moat deepens over time.</div>
+    </div>
+  </div>
+  <div class="footer-bar">regentprotocol.org · Competitive Analysis</div>
+</div>
+
+<!-- SLIDE 10: Ask / Financials -->
+<div class="slide" id="slide-10">
+  <div class="glow" style="bottom:-200px;left:-100px;"></div>
+  <div class="logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1F3D" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    Regent Protocol
+  </div>
+  <div class="slide-num">10 / 10</div>
+  
+  <div class="label">The Ask</div>
+  <h2>$500K–$1.5M <span class="teal">Bridge Round</span></h2>
+  <p style="margin-bottom:24px;">To complete mainnet migration, onboard 50 enterprise pilots, and achieve regulatory pre-approval in Kazakhstan.</p>
+  
+  <div class="grid-2" style="gap:30px;">
+    <div>
+      <h3 style="margin-bottom:12px;">Use of Funds</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;text-align:right;font-weight:700;color:#00C9B7;">40%</div>
+          <div style="flex:1;background:rgba(0,201,183,0.1);height:24px;border-radius:4px;position:relative;overflow:hidden;">
+            <div style="width:40%;height:100%;background:rgba(0,201,183,0.4);"></div>
+          </div>
+          <div style="width:140px;font-size:13px;">Engineering (mainnet, SDK)</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;text-align:right;font-weight:700;color:#00C9B7;">30%</div>
+          <div style="flex:1;background:rgba(0,201,183,0.1);height:24px;border-radius:4px;position:relative;overflow:hidden;">
+            <div style="width:30%;height:100%;background:rgba(0,201,183,0.4);"></div>
+          </div>
+          <div style="width:140px;font-size:13px;">Business Development</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;text-align:right;font-weight:700;color:#00C9B7;">20%</div>
+          <div style="flex:1;background:rgba(0,201,183,0.1);height:24px;border-radius:4px;position:relative;overflow:hidden;">
+            <div style="width:20%;height:100%;background:rgba(0,201,183,0.4);"></div>
+          </div>
+          <div style="width:140px;font-size:13px;">Regulatory & Legal</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;text-align:right;font-weight:700;color:#00C9B7;">10%</div>
+          <div style="flex:1;background:rgba(0,201,183,0.1);height:24px;border-radius:4px;position:relative;overflow:hidden;">
+            <div style="width:10%;height:100%;background:rgba(0,201,183,0.4);"></div>
+          </div>
+          <div style="width:140px;font-size:13px;">Operations & Reserve</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px;">Milestones (12 months)</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:20px;height:20px;border-radius:50%;background:#00C9B7;color:#0A1F3D;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;">1</div>
+          <div><strong>Q3 2026</strong> — Solana mainnet migration + 10 enterprise pilots</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:20px;height:20px;border-radius:50%;background:#00C9B7;color:#0A1F3D;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;">2</div>
+          <div><strong>Q4 2026</strong> — 50 paying clients · $150K MRR target</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:20px;height:20px;border-radius:50%;background:#00C9B7;color:#0A1F3D;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;">3</div>
+          <div><strong>Q1 2027</strong> — Series A ($5–8M) · Kazakhstan regulatory sandbox</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:20px;height:20px;border-radius:50%;background:#00C9B7;color:#0A1F3D;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;">4</div>
+          <div><strong>Q2 2027</strong> — Multi-chain expansion (Arbitrum, Celestia)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="divider"></div>
+  
+  <div class="cta-box" style="text-align:center;">
+    <div style="font-size:20px;font-weight:700;margin-bottom:8px;">Ready to build the trust layer for AI?</div>
+    <div style="font-size:14px;color:#9CA3AF;margin-bottom:16px;">Pitch: May 22, 2026 · Solana Summit Kazakhstan · Almaty</div>
+    <div style="display:flex;justify-content:center;gap:16px;">
+      <div style="background:#00C9B7;color:#0A1F3D;padding:10px 24px;border-radius:8px;font-weight:700;">regentprotocol.org</div>
+      <div style="padding:10px 24px;border:1px solid rgba(0,201,183,0.3);border-radius:8px;font-weight:500;">hello@regentprotocol.org</div>
+    </div>
+  </div>
+  <div class="footer-bar">regentprotocol.org · Confidential · Do Not Distribute</div>
+</div>
+
+</body>
+</html>
